@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CrewChiefSteve Technologies — Invest via Y Combinator SAFE</title>
+<meta name="description" content="Invest in CrewChiefSteve Technologies through a Y Combinator SAFE — the standard early-stage investment instrument used by 90% of pre-seed rounds. 25% discount at conversion.">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://safe.crewchiefsteve.ai/">
+<meta property="og:title" content="CrewChiefSteve Technologies — Invest via Y Combinator SAFE">
+<meta property="og:description" content="Invest in CrewChiefSteve Technologies through a Y Combinator SAFE. 25% discount at conversion. The standard early-stage investment instrument.">
+<meta property="og:image" content="https://safe.crewchiefsteve.ai/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CrewChiefSteve Technologies — Invest via Y Combinator SAFE">
+<meta name="twitter:description" content="Invest early. Get better pricing. The Y Combinator SAFE with a 25% discount.">
+<meta name="twitter:image" content="https://safe.crewchiefsteve.ai/og-image.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #0a0c10;
+    --bg-panel: #111520;
+    --bg-card: #161b28;
+    --bg-card-hover: #1c2235;
+    --cyan: #00e5ff;
+    --cyan-dim: #00a5b8;
+    --green: #39ff14;
+    --green-dim: #2bcc10;
+    --magenta: #ff2d78;
+    --magenta-dim: #cc2460;
+    --amber: #ffc107;
+    --amber-dim: #cc9a06;
+    --white: #f0f2f5;
+    --gray: #8892a4;
+    --gray-dark: #3a4155;
+    --border: rgba(255,255,255,0.06);
+    --glow-cyan: 0 0 40px rgba(0,229,255,0.15);
+    --glow-green: 0 0 40px rgba(57,255,20,0.15);
+    --glow-magenta: 0 0 40px rgba(255,45,120,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--bg-deep);
+    color: var(--white);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* === NOISE OVERLAY === */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* === SCANLINE === */
+  .scanline {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--cyan) 20%, var(--magenta) 80%, transparent);
+    opacity: 0.4;
+    margin: 0;
+  }
+  .scanline-thick {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--cyan) 15%, var(--green) 50%, var(--magenta) 85%, transparent);
+    opacity: 0.6;
+  }
+
+  /* === TOP BAR === */
+  .topbar {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,12,16,0.9);
+    backdrop-filter: blur(20px);
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+  }
+  .topbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .topbar-brand {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--cyan);
+  }
+  .topbar-brand span { color: var(--white); }
+  .topbar-cta {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--bg-deep);
+    background: var(--green);
+    padding: 10px 28px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+  .topbar-cta:hover {
+    background: var(--cyan);
+    box-shadow: var(--glow-cyan);
+  }
+  .topbar-cta-outline {
+    background: transparent !important;
+    color: var(--cyan) !important;
+    border: 1px solid var(--cyan);
+  }
+  .topbar-cta-outline:hover {
+    background: var(--cyan) !important;
+    color: var(--bg-deep) !important;
+  }
+
+  /* === HERO === */
+  .hero {
+    padding: 180px 0 100px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(0,229,255,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(255,45,120,0.04) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--magenta);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-label::before {
+    content: '';
+    width: 40px; height: 2px;
+    background: var(--magenta);
+  }
+  .hero h1 {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: clamp(48px, 7vw, 88px);
+    line-height: 0.95;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+  }
+  .hero h1 .line2 {
+    color: var(--cyan);
+    display: block;
+  }
+  .hero h1 .line3 {
+    color: var(--green);
+    font-size: 0.5em;
+    letter-spacing: 3px;
+    display: block;
+    margin-top: 8px;
+  }
+  .hero-sub {
+    font-family: 'Barlow', sans-serif;
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--gray);
+    max-width: 620px;
+    line-height: 1.7;
+    margin-top: 32px;
+    margin-bottom: 48px;
+  }
+  .hero-sub strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+  .hero-stat-value {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 48px;
+    color: var(--cyan);
+    line-height: 1;
+  }
+  .hero-stat-value.green { color: var(--green); }
+  .hero-stat-value.magenta { color: var(--magenta); }
+  .hero-stat-value.amber { color: var(--amber); }
+  .hero-stat-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-top: 8px;
+  }
+
+  /* === ANCHOR STRIP === */
+  .anchor-strip {
+    padding: 64px 0;
+    background: var(--bg-panel);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .anchor-strip .container { text-align: center; }
+  .anchor-headline {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: clamp(28px, 4vw, 48px);
+    color: var(--white);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .anchor-headline span { color: var(--green); }
+  .anchor-context {
+    font-family: 'Barlow', sans-serif;
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--gray);
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+  .anchor-context strong {
+    color: var(--amber);
+    font-weight: 600;
+  }
+
+  /* === SECTION HEADERS === */
+  .section { padding: 100px 0; }
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--magenta);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    width: 24px; height: 2px;
+    background: var(--magenta);
+  }
+  .section-title {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: clamp(32px, 4vw, 52px);
+    text-transform: uppercase;
+    line-height: 1.05;
+    margin-bottom: 20px;
+  }
+  .section-title .accent { color: var(--cyan); }
+  .section-desc {
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--gray);
+    max-width: 640px;
+    line-height: 1.7;
+  }
+  .section-desc strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  /* === TIMELINE === */
+  .timeline {
+    margin-top: 64px;
+    position: relative;
+    padding-left: 40px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 12px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--cyan), var(--green), var(--magenta));
+    opacity: 0.5;
+  }
+  .timeline-item {
+    position: relative;
+    padding-bottom: 48px;
+  }
+  .timeline-item:last-child { padding-bottom: 0; }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -34px; top: 6px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--cyan);
+    border: 3px solid var(--bg-deep);
+    box-shadow: 0 0 12px rgba(0,229,255,0.4);
+  }
+  .timeline-item:nth-child(2)::before { background: var(--green); box-shadow: 0 0 12px rgba(57,255,20,0.4); }
+  .timeline-item:nth-child(3)::before { background: var(--amber); box-shadow: 0 0 12px rgba(255,193,7,0.4); }
+  .timeline-item:nth-child(4)::before { background: var(--magenta); box-shadow: 0 0 12px rgba(255,45,120,0.4); }
+  .timeline-step {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 8px;
+  }
+  .timeline-item:nth-child(2) .timeline-step { color: var(--green); }
+  .timeline-item:nth-child(3) .timeline-step { color: var(--amber); }
+  .timeline-item:nth-child(4) .timeline-step { color: var(--magenta); }
+  .timeline-title {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    font-size: 24px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .timeline-desc {
+    font-size: 16px;
+    color: var(--gray);
+    line-height: 1.7;
+    max-width: 560px;
+  }
+
+  /* === DISCOUNT SECTION === */
+  .discount-section {
+    background: var(--bg-panel);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .discount-section::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 1000px; height: 1000px;
+    background: radial-gradient(circle, rgba(57,255,20,0.04) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .discount-box {
+    margin-top: 48px;
+    padding: 48px;
+    background: var(--bg-deep);
+    border: 1px solid rgba(57,255,20,0.2);
+    position: relative;
+  }
+  .discount-box::before {
+    content: '25%';
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 240px;
+    color: rgba(57,255,20,0.03);
+    position: absolute;
+    top: 50%; right: 20px;
+    transform: translateY(-50%);
+    pointer-events: none;
+    line-height: 1;
+  }
+  .discount-headline {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 36px;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 20px;
+  }
+  .discount-text {
+    font-size: 18px;
+    color: var(--gray);
+    line-height: 1.8;
+    max-width: 700px;
+  }
+  .discount-text strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  /* === CREDIBILITY === */
+  .credibility-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    margin-top: 48px;
+  }
+  .cred-item {
+    text-align: center;
+    padding: 32px 16px;
+  }
+  .cred-value {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 48px;
+    color: var(--cyan);
+    line-height: 1;
+  }
+  .cred-value.v2 { color: var(--green); }
+  .cred-value.v3 { color: var(--magenta); }
+  .cred-value.v4 { color: var(--amber); }
+  .cred-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-top: 12px;
+    line-height: 1.4;
+  }
+
+  /* === CARDS === */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .info-card {
+    padding: 36px 28px;
+    background: var(--bg-card);
+    border-top: 3px solid var(--cyan);
+    transition: all 0.3s ease;
+  }
+  .info-card:nth-child(2) { border-top-color: var(--green); }
+  .info-card:nth-child(3) { border-top-color: var(--magenta); }
+  .info-card:hover {
+    background: var(--bg-card-hover);
+    transform: translateY(-4px);
+  }
+  .info-card-icon {
+    font-size: 32px;
+    margin-bottom: 20px;
+  }
+  .info-card-title {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    font-size: 20px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .info-card-desc {
+    font-size: 15px;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* === FAQ === */
+  .faq-section {
+    background: var(--bg-panel);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 48px;
+  }
+  .faq-item {
+    padding: 28px;
+    background: var(--bg-card);
+    border-left: 2px solid var(--gray-dark);
+    transition: all 0.3s ease;
+  }
+  .faq-item:hover {
+    border-left-color: var(--cyan);
+    background: var(--bg-card-hover);
+  }
+  .faq-q {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .faq-a {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.7;
+  }
+
+  /* === DOCUMENT VIEWER === */
+  .doc-viewer-section {
+    background: var(--bg-panel);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .doc-viewer-frame {
+    margin-top: 48px;
+    background: var(--bg-deep);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .doc-viewer-frame iframe {
+    width: 100%;
+    height: 800px;
+    border: none;
+    display: block;
+  }
+  .doc-viewer-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background: var(--bg-card);
+    border-top: 1px solid var(--border);
+  }
+  .doc-viewer-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--gray);
+    letter-spacing: 1px;
+  }
+  .doc-download-btn {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--bg-deep);
+    background: var(--cyan);
+    padding: 10px 28px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+  .doc-download-btn:hover {
+    background: var(--green);
+    box-shadow: var(--glow-green);
+  }
+
+  /* === FINAL CTA === */
+  .final-cta {
+    padding: 120px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .final-cta::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 1200px; height: 600px;
+    background: radial-gradient(ellipse, rgba(0,229,255,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .final-cta h2 {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: clamp(36px, 5vw, 56px);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .final-cta h2 span { color: var(--cyan); }
+  .final-cta p {
+    font-size: 18px;
+    color: var(--gray);
+    margin-bottom: 40px;
+    font-weight: 300;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+  }
+  .final-cta-btn {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    padding: 20px 64px;
+    background: var(--green);
+    color: var(--bg-deep);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .final-cta-btn:hover {
+    background: var(--cyan);
+    box-shadow: var(--glow-cyan);
+    transform: scale(1.02);
+  }
+
+  /* === FOOTER === */
+  .footer {
+    padding: 48px 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+  .footer-brand {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gray-dark);
+    margin-bottom: 8px;
+  }
+  .footer-sub {
+    font-size: 13px;
+    color: var(--gray-dark);
+  }
+
+  /* === ANIMATIONS === */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 900px) {
+    .cards-grid { grid-template-columns: 1fr; }
+    .credibility-grid { grid-template-columns: repeat(2, 1fr); }
+    .faq-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 32px; }
+    .container { padding: 0 20px; }
+    .discount-box { padding: 32px 24px; }
+  }
+  @media (max-width: 600px) {
+    .hero { padding: 140px 0 80px; }
+    .section { padding: 72px 0; }
+    .credibility-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<nav class="topbar">
+  <div class="container">
+    <div class="topbar-brand">CrewChief<span>Steve</span> Technologies</div>
+    <div style="display:flex;gap:12px;align-items:center;">
+      <a href="#safe-document" class="topbar-cta topbar-cta-outline">Read The SAFE</a>
+      <a href="#invest" class="topbar-cta">Invest Now</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-label">Pre-Seed Investment</div>
+    <h1>
+      Invest In
+      <span class="line2">CrewChiefSteve</span>
+      <span class="line3">Via Y Combinator SAFE — 25% Discount</span>
+    </h1>
+    <p class="hero-sub">
+      The Y Combinator SAFE is the <strong>standard way</strong> to invest in a startup at a very early stage.
+      You invest now through a legal agreement that converts into equity when we close our first priced funding round.
+      In our SAFE, your investment converts at a <strong>25% discount</strong> to what those next-round investors pay.
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-value">25%</div>
+        <div class="hero-stat-label">Discount<br>At Conversion</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value green">90%</div>
+        <div class="hero-stat-label">Pre-Seed Rounds<br>Use SAFEs</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value magenta">2013</div>
+        <div class="hero-stat-label">SAFE Introduced<br>By Y Combinator</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value amber">1,000+</div>
+        <div class="hero-stat-label">Races as<br>Crew Chief</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="scanline scanline-thick"></div>
+
+<!-- ANCHOR STRIP -->
+<section class="anchor-strip">
+  <div class="container">
+    <div class="anchor-headline">A Real, Established, <span>Modern</span> Way to Invest</div>
+    <div class="anchor-context">
+      Market data from Carta shows that <strong>SAFEs made up 90% of all pre-seed rounds</strong> on its platform in Q1 2025. This is not experimental — it's the industry standard.
+    </div>
+  </div>
+</section>
+
+<!-- HOW THE SAFE WORKS -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">The Instrument</div>
+    <div class="section-title">How The <span class="accent">SAFE</span> Works</div>
+    <div class="section-desc">Simple Agreement for Future Equity. Introduced by Y Combinator in 2013, it is the most widely used early-stage investment instrument in the startup world.</div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-step">Step 01</div>
+        <div class="timeline-title">You Invest Now</div>
+        <div class="timeline-desc">You invest a dollar amount into CrewChiefSteve Technologies today through a SAFE agreement. You are not buying stock on day one. You are buying the <em>right</em> to receive stock later, at better terms than the next investors.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-step">Step 02</div>
+        <div class="timeline-title">We Build &amp; Grow</div>
+        <div class="timeline-desc">We use your capital to build product, ship hardware, sign up customers, and grow the company. Your SAFE is a legal agreement that sits on the cap table, waiting for the trigger event.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-step">Step 03</div>
+        <div class="timeline-title">Priced Round or Acquisition</div>
+        <div class="timeline-desc">When the company completes its first priced funding round — or gets acquired by a larger corporation — your SAFE converts into actual equity (stock). This is the trigger event.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-step">Step 04</div>
+        <div class="timeline-title">You Get A 25% Discount</div>
+        <div class="timeline-desc">Your SAFE converts at a 25% discount to the price per share paid by the new investors. You took the earlier risk. In return, you get better pricing than the investors who come in later.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="scanline"></div>
+
+<!-- DISCOUNT -->
+<section class="section discount-section">
+  <div class="container">
+    <div class="section-label">Your Advantage</div>
+    <div class="section-title">The <span class="accent">25% Discount</span></div>
+    <div class="section-desc">A lot of pre-seed SAFEs today are done with a valuation cap and no discount. Ours is different.</div>
+
+    <div class="discount-box">
+      <div class="discount-headline">Earlier Risk.<br>Better Pricing.</div>
+      <div class="discount-text">
+        Having a SAFE that gives you a <strong>25% discount at the first priced round</strong> provides a real economic benefit for stepping in early. That is the trade: you are taking earlier risk, and in return you get better pricing than the investors who come in later. When the Series A investors pay full price per share, your investment converts at 75 cents on their dollar.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT THE SAFE IS -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">Key Features</div>
+    <div class="section-title">Why The <span class="accent">SAFE</span></div>
+    <div class="section-desc">The SAFE was designed to be simple, fair, and founder-friendly — but it protects investors, too.</div>
+
+    <div class="cards-grid">
+      <div class="info-card">
+        <div class="info-card-icon">📄</div>
+        <div class="info-card-title">Standard Legal Agreement</div>
+        <div class="info-card-desc">The SAFE is a standardized document created by Y Combinator. It is short, clear, and widely understood by startup lawyers, investors, and founders. No complex negotiation required.</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">🔄</div>
+        <div class="info-card-title">Converts at Next Round</div>
+        <div class="info-card-desc">Your SAFE automatically converts into preferred stock when the company raises a priced equity round. No additional action required on your part — the conversion happens by the terms of the agreement.</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">🏁</div>
+        <div class="info-card-title">Acquisition Protection</div>
+        <div class="info-card-desc">If the company is acquired before a priced round, SAFE holders receive their investment back or convert to equity at the acquisition price — whichever is more favorable to the investor.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="scanline"></div>
+
+<!-- CREDIBILITY -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">The Builder</div>
+    <div class="section-title">Built By a <span class="accent">Crew Chief</span></div>
+    <div class="section-desc">Not by a tech company that read about racing. By someone who's been on pit road for over two decades.</div>
+
+    <div class="credibility-grid">
+      <div class="cred-item">
+        <div class="cred-value">1,000+</div>
+        <div class="cred-label">Races as<br>Crew Chief</div>
+      </div>
+      <div class="cred-item">
+        <div class="cred-value v2">32</div>
+        <div class="cred-label">Sanctioning<br>Bodies</div>
+      </div>
+      <div class="cred-item">
+        <div class="cred-value v3">5</div>
+        <div class="cred-label">Hardware Products<br>In Development</div>
+      </div>
+      <div class="cred-item">
+        <div class="cred-value v4">24</div>
+        <div class="cred-label">Autonomous<br>AI Agents</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="scanline"></div>
+
+<!-- FAQ -->
+<section class="section faq-section">
+  <div class="container">
+    <div class="section-label">Questions</div>
+    <div class="section-title">Straight <span class="accent">Answers</span></div>
+
+    <div class="faq-grid">
+      <div class="faq-item">
+        <div class="faq-q">What exactly am I buying with a SAFE?</div>
+        <div class="faq-a">You are not buying stock today. You are investing cash now in exchange for a legal agreement that gives you the right to receive preferred stock in the future — specifically, when the company completes its first priced equity round or gets acquired.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What does the 25% discount mean in practice?</div>
+        <div class="faq-a">When the next round of investors pay, say, $1.00 per share, your SAFE converts at $0.75 per share. Your investment buys approximately 33% more shares than it would at full price, because you invested earlier.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Is a SAFE the same as a convertible note?</div>
+        <div class="faq-a">No. A SAFE is not a loan. There is no interest rate, no maturity date, and no repayment obligation. It is simpler than a convertible note and was designed by Y Combinator specifically to streamline early-stage investing.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">When does my SAFE convert?</div>
+        <div class="faq-a">It converts when CrewChiefSteve Technologies raises a priced equity round (such as a Series A or Series Seed) or is acquired. You do not need to take any action — conversion happens automatically per the terms of the agreement.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What happens if the company is acquired?</div>
+        <div class="faq-a">If CrewChiefSteve Technologies is acquired before a priced round, your SAFE either converts into equity at the acquisition terms or you receive payment equal to your investment amount — whichever is more favorable to you.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Why a discount SAFE instead of a valuation cap?</div>
+        <div class="faq-a">A 25% discount at the first priced round gives you a guaranteed economic benefit tied directly to the price set by institutional investors. You always get better pricing than the next round — that's the reward for backing us early.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How widely is the SAFE used?</div>
+        <div class="faq-a">According to Carta's data, SAFEs made up 90% of all pre-seed rounds on their platform in Q1 2025. Introduced by Y Combinator in 2013, the SAFE is the de facto standard for early-stage startup investment across the tech industry and beyond.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do I need a startup lawyer to review this?</div>
+        <div class="faq-a">We always recommend that investors consult with their own legal and financial advisors. The YC SAFE is a standardized document, which makes legal review straightforward, but having your own counsel review any investment agreement is prudent.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAFE DOCUMENT VIEWER -->
+<section class="section doc-viewer-section" id="safe-document">
+  <div class="container">
+    <div class="section-label">The Agreement</div>
+    <div class="section-title">Read The <span class="accent">SAFE</span></div>
+    <div class="section-desc">This is the actual Y Combinator Post-Money SAFE (Discount Only) we are using. It's a standardized agreement — short, clear, and designed to protect both founder and investor.</div>
+
+    <div class="doc-viewer-frame">
+      <iframe src="safe-agreement.pdf" title="Y Combinator SAFE Agreement"></iframe>
+      <div class="doc-viewer-bar">
+        <span class="doc-viewer-label">YC Post-Money SAFE — Discount Only</span>
+        <a href="safe-agreement.pdf" download class="doc-download-btn">Download PDF</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="scanline"></div>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="invest">
+  <div class="container">
+    <h2>Back Us <span>Early.</span></h2>
+    <p>You're taking the earlier risk. We're giving you better pricing. That's the trade — and it's a fair one.</p>
+    <a href="mailto:steve@crewchiefsteve.ai?subject=SAFE%20Investment%20Inquiry" class="final-cta-btn">Start A Conversation</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-brand">CrewChiefSteve Technologies</div>
+    <div class="footer-sub">Built in the shop. Proven at the track.</div>
+  </div>
+</footer>
+
+<script>
+  // Intersection Observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.section-label, .section-title, .section-desc, .timeline-item, .info-card, .discount-box, .cred-item, .faq-item, .hero-label, .hero h1, .hero-sub, .hero-stats, .anchor-headline, .anchor-context, .doc-viewer-frame').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = `opacity 0.6s ease ${i * 0.04}s, transform 0.6s ease ${i * 0.04}s`;
+    observer.observe(el);
+  });
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
