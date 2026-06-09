@@ -1,0 +1,68 @@
+# Canonical self-description for this repo. Schema: ../ccs-ecosystem/schema/ccs.schema.json
+# Validate: node ../ccs-ecosystem/scripts/validate-catalog.mjs <wrapper.json>  (wrap as {"repos":[<this>]})
+# Aggregated into ../ccs-ecosystem/catalog/catalog.json by /reconcile. Do not add fields the schema forbids.
+
+schemaVersion: "1.0"
+
+id: ccs-safe
+name: CCS SAFE (Invest)
+# kind: static-site — a single hand-written static HTML page (index.html + ccslogo.png +
+# safe-agreement.pdf) served on Vercel; NO framework, NO build, NO server/redirects (unlike
+# ccstinc, which is a Next.js `website`). Pure static content → static-site (the apps-hub kind).
+kind: static-site
+status: active
+description: >-
+  The investor SAFE page at safe.crewchiefsteve.ai — "CrewChiefSteve Technologies, Invest via
+  Y Combinator SAFE." A single static HTML page that presents the Delaware C-Corp's Y Combinator
+  SAFE (Simple Agreement for Future Equity) fundraising instrument and hosts the agreement PDF
+  (safe-agreement.pdf). No backend, no auth, no datastore, no forms — the only interaction is a
+  mailto: to the founder. Binds nothing and calls no CCS service at runtime.
+
+owner: CrewChiefSteve
+# domain: corporate — investor/finance content (the SAFE feeds corp-admin's equity/cap-table
+# concern); groups with ccs-corpadmin + ccstinc in the corporate per-domain brief. Deliberate
+# domain≠boundary split (see boundary below), as on ccstinc.
+domain: corporate
+
+# boundary: shared — FOUNDER decision (chose `shared` over the agent-recommended `corporate`),
+# consistent with ccstinc: the founder classifies the PUBLIC-FACING web properties on the
+# crewchiefsteve.ai surface as `shared` (outward-facing surfaces that sit on the governance line),
+# rather than internal-corporate. ccs-safe is the FOURTH `boundary: shared` record (after
+# ccs-control, ccs-support, ccstinc). It binds no Drive, so the boundary↔drive invariant is a
+# no-op for it (a pure governance tag here, as for the other shared records).
+boundary: shared
+
+repo: https://github.com/CrewChiefSteve/safe.git
+localPath: C:\ccs-safe
+
+stack:
+  - html
+  - css
+
+deployment:
+  platform: vercel
+  target: safe.crewchiefsteve.ai          # Vercel project "safe" (prj_9enQscF1UKpXvT1FOas0SlH5zmVo)
+
+auth:
+  provider: none
+  model: public                           # public investor-facing page
+
+# No datastore, no driveCoupling (binds no Google drive).
+dataStores:
+  - none
+
+# No consumes / dependsOn: static content with no runtime calls to any CCS deployable (the only
+# outbound is a mailto: link — not a runtime edge). No internal workspace deps (no package.json).
+
+docs:
+  - title: The SAFE page
+    path: index.html
+  - title: SAFE agreement (PDF)
+    path: safe-agreement.pdf
+
+tags:
+  - web
+  - public-site
+  - investor
+  - safe
+  - shared-boundary
