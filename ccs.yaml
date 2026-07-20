@@ -11,6 +11,7 @@ name: CCS SAFE (Invest)
 # ccstinc, which is a Next.js `website`). Pure static content → static-site (the apps-hub kind).
 kind: static-site
 status: active
+category: web-app
 description: >-
   The investor SAFE page at safe.crewchiefsteve.ai — "CrewChiefSteve Technologies, Invest via
   Y Combinator SAFE." A single static HTML page that presents the Delaware C-Corp's Y Combinator
